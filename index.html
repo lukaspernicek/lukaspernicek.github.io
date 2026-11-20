@@ -1,53 +1,52 @@
-KLK
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CYBER_DEV // OS — Interactive GitHub Portfolio</title>
+  <title>NOMAD // OS — Interactive Travel Field Guide & Companion</title>
   <style>
     :root {
-      --bg-base: #060913;
-      --bg-panel: rgba(13, 19, 36, 0.86);
-      --bg-header: rgba(19, 28, 52, 0.95);
-      --border: #1e2d52;
-      --accent: #00f0ff;
-      --accent-2: #bd00ff;
-      --accent-3: #00ff88;
-      --danger: #ff2a6d;
-      --text-main: #e2e8f0;
-      --text-dim: #7b8db0;
-      --font-mono: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+      --bg-base: #0a1118;
+      --bg-panel: rgba(15, 25, 36, 0.88);
+      --bg-header: rgba(20, 34, 48, 0.96);
+      --border: #233b54;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --accent-3: #10b981;
+      --danger: #f43f5e;
+      --text-main: #f1f5f9;
+      --text-dim: #94a3b8;
+      --font-mono: 'Fira Code', 'JetBrains Mono', Consolas, monospace;
       --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --glow: 0 0 18px rgba(0, 240, 255, 0.25);
+      --glow: 0 0 20px rgba(56, 189, 248, 0.18);
     }
 
-    body.theme-dracula {
-      --bg-base: #191a21;
-      --bg-panel: rgba(40, 42, 54, 0.9);
-      --bg-header: rgba(33, 34, 44, 0.96);
-      --border: #44475a;
-      --accent: #ff79c6;
-      --accent-2: #bd93f9;
-      --accent-3: #50fa7b;
-      --danger: #ff5555;
-      --text-main: #f8f8f2;
-      --text-dim: #6272a4;
-      --glow: 0 0 18px rgba(255, 121, 198, 0.25);
+    body.theme-sunset {
+      --bg-base: #1a1016;
+      --bg-panel: rgba(38, 21, 30, 0.9);
+      --bg-header: rgba(48, 26, 38, 0.96);
+      --border: #5c3147;
+      --accent: #fb7185;
+      --accent-2: #fbbf24;
+      --accent-3: #34d399;
+      --danger: #ef4444;
+      --text-main: #fff1f2;
+      --text-dim: #fda4af;
+      --glow: 0 0 20px rgba(251, 113, 133, 0.2);
     }
 
-    body.theme-matrix {
-      --bg-base: #020802;
-      --bg-panel: rgba(5, 20, 8, 0.88);
-      --bg-header: rgba(8, 30, 12, 0.96);
-      --border: #0f4d1c;
-      --accent: #00ff41;
-      --accent-2: #008f11;
-      --accent-3: #b8ffcb;
-      --danger: #ff3131;
-      --text-main: #d1ffd9;
-      --text-dim: #3d8c4d;
-      --glow: 0 0 18px rgba(0, 255, 65, 0.25);
+    body.theme-safari {
+      --bg-base: #12140e;
+      --bg-panel: rgba(26, 30, 21, 0.9);
+      --bg-header: rgba(34, 40, 27, 0.96);
+      --border: #434f35;
+      --accent: #a3e635;
+      --accent-2: #facc15;
+      --accent-3: #38bdf8;
+      --danger: #f87171;
+      --text-main: #f7fee7;
+      --text-dim: #a3b18a;
+      --glow: 0 0 20px rgba(163, 230, 53, 0.18);
     }
 
     * {
@@ -66,34 +65,22 @@ KLK
       display: flex;
       flex-direction: column;
       background-image:
-        radial-gradient(circle at 15% 20%, rgba(0, 240, 255, 0.08), transparent 35%),
-        radial-gradient(circle at 85% 80%, rgba(189, 0, 255, 0.08), transparent 35%),
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.1), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.09), transparent 38%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     }
 
-    /* CRT Scanline Effect */
-    body.crt::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.28) 50%),
-                  linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.04));
-      background-size: 100% 3px, 6px 100%;
-      pointer-events: none;
-      z-index: 9999;
-    }
-
-    /* Top OS Bar */
+    /* Top Navigation Bar */
     #topbar {
-      height: 36px;
+      height: 38px;
       background: var(--bg-header);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
+      padding: 0 16px;
       font-family: var(--font-mono);
       font-size: 12px;
       z-index: 1000;
@@ -109,7 +96,7 @@ KLK
     .brand {
       color: var(--accent);
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -121,20 +108,20 @@ KLK
       border-radius: 50%;
       background: var(--accent-3);
       box-shadow: 0 0 8px var(--accent-3);
-      animation: pulse 1.8s infinite;
+      animation: pulse 2s infinite;
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
+      50% { opacity: 0.45; transform: scale(0.8); }
     }
 
     .top-btn {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 3px 9px;
-      border-radius: 4px;
+      padding: 3px 10px;
+      border-radius: 5px;
       font-family: var(--font-mono);
       font-size: 11px;
       cursor: pointer;
@@ -144,7 +131,7 @@ KLK
     .top-btn:hover, .top-btn.active {
       border-color: var(--accent);
       color: var(--accent);
-      background: rgba(0, 240, 255, 0.08);
+      background: rgba(56, 189, 248, 0.1);
     }
 
     /* Desktop Workspace */
@@ -158,15 +145,15 @@ KLK
     #desktop-icons {
       position: absolute;
       top: 18px;
-      left: 18px;
+      left: 16px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       z-index: 5;
     }
 
     .d-icon {
-      width: 78px;
+      width: 82px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -180,7 +167,7 @@ KLK
     }
 
     .d-icon:hover {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       border-color: var(--border);
     }
 
@@ -209,19 +196,16 @@ KLK
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), var(--glow);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6), var(--glow);
       backdrop-filter: blur(14px);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       min-width: 300px;
       min-height: 200px;
-      transition: opacity 0.15s, transform 0.15s;
     }
 
-    .window.hidden {
-      display: none;
-    }
+    .window.hidden { display: none; }
 
     .window.maximized {
       top: 6px !important;
@@ -241,9 +225,7 @@ KLK
       cursor: grab;
     }
 
-    .win-header:active {
-      cursor: grabbing;
-    }
+    .win-header:active { cursor: grabbing; }
 
     .win-dots {
       display: flex;
@@ -276,239 +258,195 @@ KLK
       user-select: text;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-    /* Terminal Styling */
-    #win-terminal .win-body {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 1.5;
-      background: rgba(3, 6, 14, 0.65);
-      display: flex;
-      flex-direction: column;
-    }
-
-    #term-output {
-      flex: 1;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .term-line { margin-bottom: 4px; }
     .c-accent { color: var(--accent); }
-    .c-purple { color: var(--accent-2); }
+    .c-amber { color: var(--accent-2); }
     .c-green { color: var(--accent-3); }
     .c-danger { color: var(--danger); }
     .c-dim { color: var(--text-dim); }
 
-    .term-input-row {
+    /* Destination Guide Cards */
+    .filter-bar {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    #term-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text-main);
-      font-family: var(--font-mono);
-      font-size: 13px;
-    }
-
-    /* GitHub Explorer Styling */
-    .gh-toolbar {
-      display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
-    .gh-input {
-      flex: 1;
-      min-width: 140px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      outline: none;
-    }
-
-    .gh-input:focus { border-color: var(--accent); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #050811;
-      font-weight: 700;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .btn-primary:hover { opacity: 0.9; }
-
-    .gh-profile-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 12px;
-    }
-
-    .gh-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
-      object-fit: cover;
-    }
-
-    .repo-grid {
+    .dest-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 10px;
     }
 
-    .repo-card {
-      background: rgba(255, 255, 255, 0.025);
+    .dest-card {
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 11px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: 0.15s;
     }
 
-    .repo-card:hover {
+    .dest-card:hover {
       border-color: var(--accent);
       transform: translateY(-2px);
     }
 
-    .repo-name {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      text-decoration: none;
-      margin-bottom: 5px;
-      display: inline-block;
-    }
-
-    .repo-desc {
-      font-size: 12px;
-      color: var(--text-dim);
-      margin-bottom: 10px;
-      line-height: 1.4;
-    }
-
-    .repo-meta {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-main);
-    }
-
-    /* Arcade & Particle Canvas */
-    #win-arcade .win-body {
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .arcade-hud {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+    .dest-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      pointer-events: none;
+      margin-bottom: 6px;
+    }
+
+    .dest-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    .dest-tag {
       font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+    }
+
+    .dest-info {
       font-size: 12px;
-      z-index: 2;
+      color: var(--text-dim);
+      line-height: 1.45;
+      margin-bottom: 8px;
     }
 
-    .arcade-hud button { pointer-events: auto; }
-
-    #fx-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      background: #04060d;
-      cursor: crosshair;
+    .dest-tip {
+      font-size: 11px;
+      background: rgba(16, 185, 129, 0.08);
+      border-left: 2px solid var(--accent-3);
+      padding: 6px 8px;
+      border-radius: 0 4px 4px 0;
+      color: var(--text-main);
+      line-height: 1.4;
     }
 
-    /* Heatmap & Telemetry */
-    .heatmap-wrap {
-      overflow-x: auto;
-      padding-bottom: 6px;
+    /* Travel Hacks & Tips Accordion/List */
+    .hack-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
     }
 
-    .heatmap-grid {
-      display: grid;
-      grid-template-rows: repeat(7, 11px);
-      grid-auto-flow: column;
-      gap: 3px;
-      width: max-content;
-    }
-
-    .hm-cell {
-      width: 11px;
-      height: 11px;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.06);
-      cursor: pointer;
-      transition: transform 0.1s;
-    }
-
-    .hm-cell:hover { transform: scale(1.35); outline: 1px solid #fff; }
-    .hm-l1 { background: rgba(0, 240, 255, 0.25); }
-    .hm-l2 { background: rgba(0, 240, 255, 0.5); }
-    .hm-l3 { background: rgba(0, 240, 255, 0.75); }
-    .hm-l4 { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
-
-    .skill-row {
-      margin-top: 10px;
-    }
-
-    .skill-label {
+    .hack-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--accent-2);
+      margin-bottom: 4px;
       display: flex;
       justify-content: space-between;
+    }
+
+    .hack-desc {
+      font-size: 12px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Interactive Travel Assistant Console */
+    #win-concierge .win-body {
       font-family: var(--font-mono);
-      font-size: 11px;
-      margin-bottom: 4px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      background: rgba(5, 10, 16, 0.65);
+      display: flex;
+      flex-direction: column;
     }
 
-    .skill-bar {
-      height: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 4px;
-      overflow: hidden;
+    #concierge-output {
+      flex: 1;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
-    .skill-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    .term-line { margin-bottom: 5px; }
+
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+    }
+
+    #concierge-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    /* Packing Checklist & Currency Converter */
+    .tool-split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 14px;
+    }
+
+    .pack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pack-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 6px;
       border-radius: 4px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .pack-item:hover { background: rgba(255, 255, 255, 0.06); }
+    .pack-item.checked span { text-decoration: line-through; color: var(--text-dim); }
+
+    .conv-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .t-input, .t-select {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 8px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      outline: none;
     }
 
     /* Bottom Dock */
@@ -558,12 +496,10 @@ KLK
       background: var(--accent);
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 820px) {
       #desktop-icons { display: none; }
-      .window {
-        width: 94% !important;
-        left: 3% !important;
-      }
+      .window { width: 94% !important; left: 3% !important; }
+      .tool-split { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -572,13 +508,12 @@ KLK
   <!-- TOP STATUS BAR -->
   <header id="topbar">
     <div class="topbar-left">
-      <div class="brand"><span class="pulse-dot"></span> CYBER_DEV // OS v2.6</div>
-      <span class="c-dim" id="active-user-badge">@octocat</span>
+      <div class="brand"><span class="pulse-dot"></span> NOMAD // OS — FIELD GUIDE</div>
+      <span class="c-dim">GLOBAL TRAVEL EDITION</span>
     </div>
     <div class="topbar-right">
-      <button class="top-btn active" id="btn-sound" title="Toggle WebAudio Synth">SFX: ON</button>
-      <button class="top-btn" id="btn-crt" title="Toggle CRT Scanlines">CRT: OFF</button>
-      <button class="top-btn" id="btn-theme" title="Cycle OS Theme">THEME</button>
+      <button class="top-btn active" id="btn-sound">AUDIO: ON</button>
+      <button class="top-btn" id="btn-theme">PALETTE</button>
       <span id="clock" class="c-accent">00:00:00</span>
     </div>
   </header>
@@ -588,116 +523,116 @@ KLK
 
     <!-- Desktop Shortcuts -->
     <div id="desktop-icons">
-      <div class="d-icon" onclick="openWindow('win-terminal')">
-        <div class="d-icon-box">⌘</div>
-        <span>terminal.sh</span>
+      <div class="d-icon" onclick="openWindow('win-destinations')">
+        <div class="d-icon-box">🌍</div>
+        <span>destinations</span>
       </div>
-      <div class="d-icon" onclick="openWindow('win-github')">
-        <div class="d-icon-box">🐙</div>
-        <span>github_api</span>
+      <div class="d-icon" onclick="openWindow('win-hacks')">
+        <div class="d-icon-box">🧭</div>
+        <span>pro_tips</span>
       </div>
-      <div class="d-icon" onclick="openWindow('win-arcade')">
-        <div class="d-icon-box">👾</div>
-        <span>bug_blaster</span>
+      <div class="d-icon" onclick="openWindow('win-concierge')">
+        <div class="d-icon-box">💬</div>
+        <span>concierge</span>
       </div>
-      <div class="d-icon" onclick="openWindow('win-stats')">
-        <div class="d-icon-box">📊</div>
-        <span>telemetry</span>
+      <div class="d-icon" onclick="openWindow('win-toolkit')">
+        <div class="d-icon-box">🎒</div>
+        <span>pack_kit</span>
       </div>
     </div>
 
-    <!-- WINDOW 1: INTERACTIVE TERMINAL -->
-    <section class="window" id="win-terminal" style="top: 24px; left: 118px; width: 520px; height: 370px; z-index: 20;">
+    <!-- WINDOW 1: CURATED DESTINATION RECOMMENDATIONS -->
+    <section class="window" id="win-destinations" style="top: 22px; left: 118px; width: 570px; height: 400px; z-index: 20;">
       <div class="win-header">
         <div class="win-dots">
-          <span class="dot dot-close" onclick="closeWindow('win-terminal')"></span>
-          <span class="dot dot-min" onclick="closeWindow('win-terminal')"></span>
-          <span class="dot dot-max" onclick="toggleMax('win-terminal')"></span>
+          <span class="dot dot-close" onclick="closeWindow('win-destinations')"></span>
+          <span class="dot dot-min" onclick="closeWindow('win-destinations')"></span>
+          <span class="dot dot-max" onclick="toggleMax('win-destinations')"></span>
         </div>
-        <div class="win-title">zsh — dev@github-os:~</div>
+        <div class="win-title">Curated Destination Recommendations</div>
         <div style="width: 36px;"></div>
       </div>
-      <div class="win-body" onclick="document.getElementById('term-input').focus()">
-        <div id="term-output"></div>
+      <div class="win-body">
+        <div class="filter-bar">
+          <button class="top-btn active" onclick="filterDest('all', this)">ALL</button>
+          <button class="top-btn" onclick="filterDest('culture', this)">CULTURE & HISTORY</button>
+          <button class="top-btn" onclick="filterDest('nature', this)">NATURE & TREKS</button>
+          <button class="top-btn" onclick="filterDest('budget', this)">HIGH-VALUE / BUDGET</button>
+        </div>
+        <div class="dest-grid" id="dest-grid"></div>
+      </div>
+    </section>
+
+    <!-- WINDOW 2: INSIDER TRAVEL TIPS & TRICKS -->
+    <section class="window" id="win-hacks" style="top: 22px; left: 706px; width: 520px; height: 400px; z-index: 19;">
+      <div class="win-header">
+        <div class="win-dots">
+          <span class="dot dot-close" onclick="closeWindow('win-hacks')"></span>
+          <span class="dot dot-min" onclick="closeWindow('win-hacks')"></span>
+          <span class="dot dot-max" onclick="toggleMax('win-hacks')"></span>
+        </div>
+        <div class="win-title">Insider Travel Tips, Tricks & Safety</div>
+        <div style="width: 36px;"></div>
+      </div>
+      <div class="win-body" id="hacks-container"></div>
+    </section>
+
+    <!-- WINDOW 3: INTERACTIVE TRAVEL CONCIERGE -->
+    <section class="window" id="win-concierge" style="top: 438px; left: 118px; width: 570px; height: 265px; z-index: 18;">
+      <div class="win-header">
+        <div class="win-dots">
+          <span class="dot dot-close" onclick="closeWindow('win-concierge')"></span>
+          <span class="dot dot-min" onclick="closeWindow('win-concierge')"></span>
+          <span class="dot dot-max" onclick="toggleMax('win-concierge')"></span>
+        </div>
+        <div class="win-title">nomad-cli — Interactive Itinerary & Advice Console</div>
+        <div style="width: 36px;"></div>
+      </div>
+      <div class="win-body" onclick="document.getElementById('concierge-input').focus()">
+        <div id="concierge-output"></div>
         <div class="term-input-row">
-          <span class="c-green">visitor@gh-os:~$</span>
-          <input type="text" id="term-input" autocomplete="off" spellcheck="false" placeholder="Type 'help' and hit Enter..." />
+          <span class="c-green">traveler@atlas:~$</span>
+          <input type="text" id="concierge-input" autocomplete="off" spellcheck="false" placeholder="Type 'help', 'jetlag', 'flights', 'scams', or 'pack'..." />
         </div>
       </div>
     </section>
 
-    <!-- WINDOW 2: LIVE GITHUB REPO EXPLORER -->
-    <section class="window" id="win-github" style="top: 34px; left: 658px; width: 560px; height: 430px; z-index: 19;">
+    <!-- WINDOW 4: SMART PACKING CHECKLIST & CURRENCY ESTIMATOR -->
+    <section class="window" id="win-toolkit" style="top: 438px; left: 706px; width: 520px; height: 265px; z-index: 17;">
       <div class="win-header">
         <div class="win-dots">
-          <span class="dot dot-close" onclick="closeWindow('win-github')"></span>
-          <span class="dot dot-min" onclick="closeWindow('win-github')"></span>
-          <span class="dot dot-max" onclick="toggleMax('win-github')"></span>
+          <span class="dot dot-close" onclick="closeWindow('win-toolkit')"></span>
+          <span class="dot dot-min" onclick="closeWindow('win-toolkit')"></span>
+          <span class="dot dot-max" onclick="toggleMax('win-toolkit')"></span>
         </div>
-        <div class="win-title">GitHub Live Repository Explorer</div>
+        <div class="win-title">Smart Packing Checklist & Currency Estimator</div>
         <div style="width: 36px;"></div>
       </div>
       <div class="win-body">
-        <div class="gh-toolbar">
-          <input type="text" id="gh-username-input" class="gh-input" value="octocat" placeholder="Enter GitHub username..." />
-          <button class="btn-primary" id="gh-fetch-btn">FETCH REPOS</button>
-          <input type="text" id="gh-filter-input" class="gh-input" placeholder="Filter by name or language..." />
-        </div>
-        <div id="gh-profile-container"></div>
-        <div class="repo-grid" id="gh-repo-grid"></div>
-      </div>
-    </section>
-
-    <!-- WINDOW 3: PARTICLE SANDBOX & BUG BLASTER MINI-GAME -->
-    <section class="window" id="win-arcade" style="top: 412px; left: 118px; width: 520px; height: 290px; z-index: 18;">
-      <div class="win-header">
-        <div class="win-dots">
-          <span class="dot dot-close" onclick="closeWindow('win-arcade')"></span>
-          <span class="dot dot-min" onclick="closeWindow('win-arcade')"></span>
-          <span class="dot dot-max" onclick="toggleMax('win-arcade')"></span>
-        </div>
-        <div class="win-title">Physics Sandbox & Bug Blaster</div>
-        <div style="width: 36px;"></div>
-      </div>
-      <div class="win-body">
-        <div class="arcade-hud">
+        <div class="tool-split">
           <div>
-            <button class="top-btn active" id="mode-particles">PARTICLES</button>
-            <button class="top-btn" id="mode-game">PLAY BUG BLASTER</button>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="c-accent" style="font-family:var(--font-mono); font-size:12px;">ESSENTIAL PACKING LIST</span>
+              <span id="pack-progress" class="c-green" style="font-family:var(--font-mono); font-size:11px;">0/6</span>
+            </div>
+            <div class="pack-list" id="pack-list"></div>
           </div>
-          <div id="game-score-box" class="c-accent">MOVE MOUSE TO ATTRACT</div>
-        </div>
-        <canvas id="fx-canvas"></canvas>
-      </div>
-    </section>
-
-    <!-- WINDOW 4: CONTRIBUTION MATRIX & STACK TELEMETRY -->
-    <section class="window" id="win-stats" style="top: 480px; left: 658px; width: 560px; height: 222px; z-index: 17;">
-      <div class="win-header">
-        <div class="win-dots">
-          <span class="dot dot-close" onclick="closeWindow('win-stats')"></span>
-          <span class="dot dot-min" onclick="closeWindow('win-stats')"></span>
-          <span class="dot dot-max" onclick="toggleMax('win-stats')"></span>
-        </div>
-        <div class="win-title">Contribution Matrix & Telemetry</div>
-        <div style="width: 36px;"></div>
-      </div>
-      <div class="win-body">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span style="font-family:var(--font-mono); font-size:12px;" class="c-accent">52-Week Commit Activity</span>
-          <span id="hm-commit-info" style="font-family:var(--font-mono); font-size:11px;" class="c-dim">Hover or click any block</span>
-        </div>
-        <div class="heatmap-wrap">
-          <div class="heatmap-grid" id="heatmap-grid"></div>
-        </div>
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px;">
-          <div class="skill-row">
-            <div class="skill-label"><span>TypeScript / JavaScript</span><span class="c-accent">96%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="width: 96%;"></div></div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-label"><span>Rust / Systems / WebGL</span><span class="c-purple">88%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="width: 88%;"></div></div>
+          <div class="conv-box">
+            <span class="c-amber" style="font-family:var(--font-mono); font-size:11px;">QUICK CURRENCY ESTIMATOR</span>
+            <input type="number" id="curr-amount" class="t-input" value="100" min="0" />
+            <select id="curr-pair" class="t-select">
+              <option value="0.92">USD ($) → EUR (€)</option>
+              <option value="152.5">USD ($) → JPY (¥)</option>
+              <option value="0.79">USD ($) → GBP (£)</option>
+              <option value="23.4">USD ($) → CZK (Kč)</option>
+              <option value="34.2">USD ($) → THB (฿)</option>
+            </select>
+            <div id="curr-result" class="c-green" style="font-family:var(--font-mono); font-size:14px; font-weight:700; margin-top:4px;">
+              = 92.00 EUR
+            </div>
+            <div class="c-dim" style="font-size:10px; line-height:1.3;">
+              Tip: Always decline ATM "Dynamic Currency Conversion" and pay in local currency to save 3–7%.
+            </div>
           </div>
         </div>
       </div>
@@ -707,22 +642,22 @@ KLK
 
   <!-- BOTTOM DOCK -->
   <nav id="dock">
-    <div class="dock-item open" title="Terminal" onclick="openWindow('win-terminal')">⌘</div>
-    <div class="dock-item open" title="GitHub Explorer" onclick="openWindow('win-github')">🐙</div>
-    <div class="dock-item open" title="Bug Blaster & Particles" onclick="openWindow('win-arcade')">👾</div>
-    <div class="dock-item open" title="Contribution Telemetry" onclick="openWindow('win-stats')">📊</div>
+    <div class="dock-item open" title="Destinations" onclick="openWindow('win-destinations')">🌍</div>
+    <div class="dock-item open" title="Tips & Tricks" onclick="openWindow('win-hacks')">🧭</div>
+    <div class="dock-item open" title="Travel Concierge" onclick="openWindow('win-concierge')">💬</div>
+    <div class="dock-item open" title="Packing & Currency" onclick="openWindow('win-toolkit')">🎒</div>
     <div class="dock-item" title="Arrange Windows" onclick="resetLayout()">⊞</div>
   </nav>
 
   <script>
     /* =========================================
-       1. WEB AUDIO API RETRO SYNTHESIZER
+       1. SUBTLE WEB AUDIO FEEDBACK
     ========================================= */
     let soundEnabled = true;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let audioCtx = null;
 
-    function playTone(freq = 520, type = 'sine', duration = 0.06, vol = 0.05) {
+    function playTone(freq = 540, type = 'sine', duration = 0.05, vol = 0.04) {
       if (!soundEnabled) return;
       if (!audioCtx) audioCtx = new AudioCtx();
       if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -740,41 +675,30 @@ KLK
 
     document.getElementById('btn-sound').addEventListener('click', (e) => {
       soundEnabled = !soundEnabled;
-      e.target.textContent = `SFX: ${soundEnabled ? 'ON' : 'OFF'}`;
+      e.target.textContent = `AUDIO: ${soundEnabled ? 'ON' : 'OFF'}`;
       e.target.classList.toggle('active', soundEnabled);
-      if (soundEnabled) playTone(740, 'triangle', 0.08);
+      if (soundEnabled) playTone(680, 'triangle', 0.07);
     });
 
-    document.getElementById('btn-crt').addEventListener('click', (e) => {
-      document.body.classList.toggle('crt');
-      const isCrt = document.body.classList.contains('crt');
-      e.target.textContent = `CRT: ${isCrt ? 'ON' : 'OFF'}`;
-      e.target.classList.toggle('active', isCrt);
-      playTone(440, 'square', 0.05);
-    });
-
-    const themes = ['', 'theme-dracula', 'theme-matrix'];
+    const themes = ['', 'theme-sunset', 'theme-safari'];
     let themeIdx = 0;
     document.getElementById('btn-theme').addEventListener('click', () => {
       document.body.classList.remove(...themes.filter(Boolean));
       themeIdx = (themeIdx + 1) % themes.length;
       if (themes[themeIdx]) document.body.classList.add(themes[themeIdx]);
-      playTone(620, 'sine', 0.09);
+      playTone(620, 'sine', 0.08);
     });
 
-    /* Live Clock */
     setInterval(() => {
       document.getElementById('clock').textContent = new Date().toLocaleTimeString();
     }, 1000);
 
     /* =========================================
-       2. OS WINDOW MANAGER (DRAG, FOCUS, DOCK)
+       2. WINDOW MANAGER
     ========================================= */
     let topZ = 30;
     document.querySelectorAll('.window').forEach((win) => {
-      win.addEventListener('mousedown', () => {
-        win.style.zIndex = ++topZ;
-      });
+      win.addEventListener('mousedown', () => { win.style.zIndex = ++topZ; });
 
       const header = win.querySelector('.win-header');
       let isDragging = false, offsetX = 0, offsetY = 0;
@@ -802,435 +726,261 @@ KLK
       const win = document.getElementById(id);
       win.classList.remove('hidden');
       win.style.zIndex = ++topZ;
-      playTone(580, 'sine', 0.07);
-      if (id === 'win-arcade') resizeCanvas();
+      playTone(580, 'sine', 0.06);
     }
 
     function closeWindow(id) {
       document.getElementById(id).classList.add('hidden');
-      playTone(300, 'sine', 0.07);
+      playTone(320, 'sine', 0.06);
     }
 
     function toggleMax(id) {
       document.getElementById(id).classList.toggle('maximized');
-      playTone(680, 'triangle', 0.06);
-      if (id === 'win-arcade') setTimeout(resizeCanvas, 50);
+      playTone(660, 'triangle', 0.05);
     }
 
     function resetLayout() {
       const defaults = {
-        'win-terminal': { top: '24px', left: '118px', width: '520px', height: '370px' },
-        'win-github':   { top: '34px', left: '658px', width: '560px', height: '430px' },
-        'win-arcade':   { top: '412px', left: '118px', width: '520px', height: '290px' },
-        'win-stats':    { top: '480px', left: '658px', width: '560px', height: '222px' }
+        'win-destinations': { top: '22px', left: '118px', width: '570px', height: '400px' },
+        'win-hacks':        { top: '22px', left: '706px', width: '520px', height: '400px' },
+        'win-concierge':    { top: '438px', left: '118px', width: '570px', height: '265px' },
+        'win-toolkit':      { top: '438px', left: '706px', width: '520px', height: '265px' }
       };
       Object.entries(defaults).forEach(([id, pos]) => {
         const el = document.getElementById(id);
         el.classList.remove('hidden', 'maximized');
         Object.assign(el.style, pos);
       });
-      setTimeout(resizeCanvas, 50);
-      playTone(800, 'sine', 0.08);
+      playTone(760, 'sine', 0.07);
     }
 
     /* =========================================
-       3. LIVE GITHUB API EXPLORER
+       3. CURATED DESTINATION RECOMMENDATIONS
     ========================================= */
-    let cachedRepos = [];
-    const fallbackRepos = [
-      { name: 'neural-shader-engine', description: 'Zero-dependency WebGL2 raymarching & fluid simulation sandbox.', stargazers_count: 1420, language: 'GLSL', html_url: 'https://github.com' },
-      { name: 'quantum-cli-os', description: 'Interactive browser desktop environment built in vanilla ES2025.', stargazers_count: 980, language: 'JavaScript', html_url: 'https://github.com' },
-      { name: 'rust-wasm-synth', description: 'Polyphonic FM synthesizer compiled to WebAssembly with <2ms latency.', stargazers_count: 765, language: 'Rust', html_url: 'https://github.com' },
-      { name: 'hyper-git-graph', description: '3D force-directed commit topology visualizer for massive monorepos.', stargazers_count: 612, language: 'TypeScript', html_url: 'https://github.com' }
+    const destinations = [
+      {
+        name: 'Kyoto & Uji, Japan',
+        cat: 'culture',
+        tag: 'CULTURE',
+        info: 'Centuries-old wooden temples, bamboo groves, and world-renowned matcha tea houses. Best in Nov (autumn foliage) or late March.',
+        tip: 'Insider Tip: Visit Fushimi Inari at 6:30 AM before tour buses arrive, and take a 20-min local train south to Uji for quiet riverside tea ceremonies.'
+      },
+      {
+        name: 'Prague & Bohemian Switzerland',
+        cat: 'culture',
+        tag: 'EUROPE',
+        info: 'Gothic spires, medieval cobblestone alleys, and dramatic sandstone rock arches just 90 minutes north by train.',
+        tip: 'Insider Tip: Use the PID Lítačka app for seamless trams/metro, and cross Charles Bridge at sunrise for empty views and golden light.'
+      },
+      {
+        name: 'Patagonia (El Chaltén), Argentina',
+        cat: 'nature',
+        tag: 'TREKKING',
+        info: 'The trekking capital of Argentina with jagged granite peaks (Mount Fitz Roy), glacial lagoons, and trailheads starting right in town.',
+        tip: 'Insider Tip: Bring cash (ARS/USD) as ATMs frequently run empty, and pack windproof layers—weather shifts four seasons in an hour.'
+      },
+      {
+        name: 'Oaxaca City, Mexico',
+        cat: 'budget',
+        tag: 'FOOD & VALUE',
+        info: 'Vibrant colonial architecture, indigenous Zapotec ruins (Monte Albán), artisanal mezcal distilleries, and complex mole cuisine.',
+        tip: 'Insider Tip: Eat at Mercado 20 de Noviembre for authentic tlayudas and roasted meats at local prices, and book colectivo vans for Hierve el Agua.'
+      },
+      {
+        name: 'Lofoten Islands, Norway',
+        cat: 'nature',
+        tag: 'ARCTIC',
+        info: 'Dramatic fjords rising straight out of the Norwegian Sea, red fishermen cabins (rorbuer), and Northern Lights from September to March.',
+        tip: 'Insider Tip: Rent a car in Leknes or Svolvær for full flexibility, and shop at Rema 1000 supermarkets to keep food costs low.'
+      },
+      {
+        name: 'Hanoi & Ninh Binh, Vietnam',
+        cat: 'budget',
+        tag: 'HIGH VALUE',
+        info: 'Bustling Old Quarter street food culture paired with karst limestone cliffs and emerald river caves two hours south.',
+        tip: 'Insider Tip: Download Grab for transparent ride-hailing prices and stay in Tam Cốc rather than Ninh Binh city for scenic rice-paddy views.'
+      }
     ];
 
-    async function fetchGitHubUser(username) {
-      const cleanUser = (username || 'octocat').trim();
-      document.getElementById('gh-username-input').value = cleanUser;
-      document.getElementById('active-user-badge').textContent = `@${cleanUser}`;
-      const profileBox = document.getElementById('gh-profile-container');
-      const grid = document.getElementById('gh-repo-grid');
-
-      profileBox.innerHTML = `<div class="c-accent" style="font-family:var(--font-mono);font-size:12px;">Syncing with api.github.com/users/${cleanUser}...</div>`;
-
-      try {
-        const [userRes, repoRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${encodeURIComponent(cleanUser)}`),
-          fetch(`https://api.github.com/users/${encodeURIComponent(cleanUser)}/repos?sort=updated&per_page=12`)
-        ]);
-
-        if (!userRes.ok) throw new Error('User not found or rate limited');
-        const user = await userRes.json();
-        const repos = await repoRes.json();
-        cachedRepos = Array.isArray(repos) && repos.length ? repos : fallbackRepos;
-
-        profileBox.innerHTML = `
-          <div class="gh-profile-card">
-            <img src="${user.avatar_url}" alt="${user.login}" class="gh-avatar" />
-            <div>
-              <div style="font-weight:700;font-size:14px;">${user.name || user.login} <span class="c-accent" style="font-family:var(--font-mono);font-size:12px;">(@${user.login})</span></div>
-              <div style="font-size:12px;color:var(--text-dim);margin:2px 0;">${user.bio || 'Open-source builder & creative technologist.'}</div>
-              <div style="font-family:var(--font-mono);font-size:11px;" class="c-green">
-                Repos: ${user.public_repos} • Followers: ${user.followers} • Following: ${user.following}
-              </div>
-            </div>
-          </div>
-        `;
-        renderRepos(cachedRepos);
-        playTone(660, 'sine', 0.08);
-      } catch (err) {
-        cachedRepos = fallbackRepos;
-        profileBox.innerHTML = `
-          <div class="gh-profile-card">
-            <div style="font-size:28px;">⚡</div>
-            <div>
-              <div style="font-weight:700;font-size:13px;" class="c-accent">Offline / Demo Showcase Mode (${cleanUser})</div>
-              <div style="font-size:11px;color:var(--text-dim);">GitHub API rate-limited or user not found — displaying featured showcase repositories.</div>
-            </div>
-          </div>
-        `;
-        renderRepos(cachedRepos);
-      }
-    }
-
-    function renderRepos(list) {
-      const grid = document.getElementById('gh-repo-grid');
-      if (!list.length) {
-        grid.innerHTML = `<div class="c-dim" style="font-family:var(--font-mono);font-size:12px;">No matching repositories found.</div>`;
-        return;
-      }
-      grid.innerHTML = list.map(r => `
-        <div class="repo-card">
+    function renderDestinations(filter = 'all') {
+      const grid = document.getElementById('dest-grid');
+      const list = filter === 'all' ? destinations : destinations.filter(d => d.cat === filter);
+      grid.innerHTML = list.map(d => `
+        <div class="dest-card">
           <div>
-            <a href="${r.html_url}" target="_blank" rel="noopener" class="repo-name">↗ ${r.name}</a>
-            <div class="repo-desc">${r.description || 'Experimental repository & source code.'}</div>
+            <div class="dest-head">
+              <span class="dest-title">${d.name}</span>
+              <span class="dest-tag">${d.tag}</span>
+            </div>
+            <div class="dest-info">${d.info}</div>
           </div>
-          <div class="repo-meta">
-            <span class="c-purple">● ${r.language || 'Code'}</span>
-            <span class="c-green">★ ${r.stargazers_count}</span>
-          </div>
+          <div class="dest-tip">${d.tip}</div>
         </div>
       `).join('');
     }
 
-    document.getElementById('gh-fetch-btn').addEventListener('click', () => {
-      fetchGitHubUser(document.getElementById('gh-username-input').value);
-    });
-
-    document.getElementById('gh-username-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') fetchGitHubUser(e.target.value);
-    });
-
-    document.getElementById('gh-filter-input').addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase();
-      const filtered = cachedRepos.filter(r =>
-        r.name.toLowerCase().includes(q) ||
-        (r.language && r.language.toLowerCase().includes(q)) ||
-        (r.description && r.description.toLowerCase().includes(q))
-      );
-      renderRepos(filtered);
-    });
+    function filterDest(cat, btn) {
+      document.querySelectorAll('.filter-bar .top-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderDestinations(cat);
+      playTone(520, 'sine', 0.05);
+    }
 
     /* =========================================
-       4. INTERACTIVE ZSH TERMINAL EMULATOR
+       4. INSIDER TIPS & TRICKS DATABASE
     ========================================= */
-    const termOutput = document.getElementById('term-output');
-    const termInput = document.getElementById('term-input');
-    const cmdHistory = [];
-    let historyIdx = -1;
+    const travelHacks = [
+      {
+        title: '1. The "One-Bag" Carry-On Rule',
+        badge: 'PACKING',
+        desc: 'Use a 35L–40L backpack with compression packing cubes. Avoiding checked luggage saves $60–$140 per round-trip, eliminates lost-bag risk, and lets you pivot onto trains or tight connections effortlessly.'
+      },
+      {
+        title: '2. eSIM + Offline Google Maps',
+        badge: 'CONNECTIVITY',
+        desc: 'Install a regional data eSIM (e.g., Airalo or Holafly) before takeoff so you have instant maps and ride-hailing upon landing. Always download offline city maps over hotel Wi-Fi as a zero-signal backup.'
+      },
+      {
+        title: '3. No-Foreign-Transaction-Fee Debit & Credit Cards',
+        badge: 'FINANCE',
+        desc: 'Carry two separate cards stored in different bags. Always choose to be billed in the LOCAL currency at card terminals and ATMs—letting the merchant convert currency adds a hidden 4%–8% markup.'
+      },
+      {
+        title: '4. Beat Jet Lag with Light & Meal Timing',
+        badge: 'HEALTH',
+        desc: 'Immediately shift your meals and sunlight exposure to your destination’s local clock. Morning sunlight resets your circadian rhythm faster than melatonin; avoid naps longer than 25 minutes on arrival day.'
+      },
+      {
+        title: '5. The "Three-Block" Restaurant Rule',
+        badge: 'FOOD',
+        desc: 'Walk at least three blocks away from major monuments, train stations, or cruise ports before eating. Avoid places with laminated photo menus or aggressive street touts for better quality at half the price.'
+      },
+      {
+        title: '6. Digital & Cloud Document Vault',
+        badge: 'SECURITY',
+        desc: 'Keep encrypted scans of your passport bio page, travel insurance policy, vaccination records, and emergency contacts in an offline-accessible phone folder and email draft.'
+      }
+    ];
 
-    function printTerm(html) {
+    document.getElementById('hacks-container').innerHTML = travelHacks.map(h => `
+      <div class="hack-item">
+        <div class="hack-title">
+          <span>${h.title}</span>
+          <span class="dest-tag">${h.badge}</span>
+        </div>
+        <div class="hack-desc">${h.desc}</div>
+      </div>
+    `).join('');
+
+    /* =========================================
+       5. INTERACTIVE TRAVEL CONCIERGE CONSOLE
+    ========================================= */
+    const cOut = document.getElementById('concierge-output');
+    const cIn = document.getElementById('concierge-input');
+
+    function printConcierge(html) {
       const div = document.createElement('div');
       div.className = 'term-line';
       div.innerHTML = html;
-      termOutput.appendChild(div);
-      termOutput.parentElement.scrollTop = termOutput.parentElement.scrollHeight;
+      cOut.appendChild(div);
+      cOut.parentElement.scrollTop = cOut.parentElement.scrollHeight;
     }
 
-    const banner = `<span class="c-accent">
-   ______ __  __ ____   ______ ____    ____   _____
-  / ____/ \\ \\/ // __ ) / ____// __ \\  / __ \\ / ___/
- / /       \\  // __  |/ __/  / /_/ / / / / / \\__ \\ 
-/ /___     / // /_/ // /___ / _, _/ / /_/ / ___/ / 
-\\____/    /_//_____//_____//_/ |_|  \\____/ /____/  </span>
-<span class="c-dim">Welcome to CYBER_DEV // OS. Type <span class="c-green">'help'</span> for commands or <span class="c-accent">'github &lt;user&gt;'</span> to load any profile.</span>\n`;
+    printConcierge(`<span class="c-accent">NOMAD // OS Travel Concierge Ready.</span>
+Ask for instant field advice. Type <span class="c-green">'help'</span> to see available topics.`);
 
-    printTerm(banner);
-
-    const commands = {
-      help: () => `Available commands:
-  <span class="c-accent">github &lt;user&gt;</span>  - Fetch live GitHub profile & repos (e.g. github torvalds)
-  <span class="c-accent">about</span>          - Display developer bio & mission
-  <span class="c-accent">skills</span>         - List core languages, frameworks & tools
-  <span class="c-accent">game</span>           - Launch Bug Blaster arcade mini-game
-  <span class="c-accent">theme</span>          - Cycle Cyberpunk / Dracula / Matrix themes
-  <span class="c-accent">matrix</span>         - Trigger rogue mainframe override sequence
-  <span class="c-accent">clear</span>          - Clear terminal output`,
-      about: () => `<span class="c-green">[IDENTITY]</span> Full-Stack Creative Engineer & Open-Source Architect.
-Building high-performance web applications, WebGL shaders, and developer tooling.`,
-      skills: () => `<span class="c-purple">Languages:</span> TypeScript, Rust, Python, Go, GLSL, C++
-<span class="c-purple">Frontend:</span>  React, Next.js, Three.js, WebAudio, Tailwind
-<span class="c-purple">Infra:</span>     Docker, Kubernetes, Linux, GitHub Actions`,
-      game: () => {
-        openWindow('win-arcade');
-        setArcadeMode('game');
-        return `<span class="c-green">Launching Bug Blaster... Click bugs inside the canvas to squash them!</span>`;
-      },
-      theme: () => {
-        document.getElementById('btn-theme').click();
-        return `<span class="c-accent">OS visual theme cycled.</span>`;
-      },
-      matrix: () => {
-        document.body.classList.remove('theme-dracula');
-        document.body.classList.add('theme-matrix', 'crt');
-        return `<span class="c-green">WAKE UP, NEO... THE MATRIX HAS YOU.</span>`;
-      },
-      clear: () => {
-        termOutput.innerHTML = '';
-        return '';
-      }
+    const conciergeTopics = {
+      help: () => `Available field guide commands:
+  <span class="c-accent">flights</span>  - Best strategies for booking cheaper airfare
+  <span class="c-accent">jetlag</span>   - Science-backed recovery protocol for long-haul flights
+  <span class="c-accent">scams</span>    - Common tourist traps & how to avoid them
+  <span class="c-accent">safety</span>   - Solo & urban travel security checklist
+  <span class="c-accent">packing</span>  - Capsule wardrobe & tech essentials formula
+  <span class="c-accent">clear</span>    - Clear console screen`,
+      flights: () => `<span class="c-amber">[FLIGHT STRATEGY]</span>
+• Search on Google Flights using the flexible date grid, then book directly with the airline.
+• Fly on Tuesdays, Wednesdays, or Saturdays for 12%–20% lower fares.
+• For international trips, book 2–5 months ahead; set price alerts early.`,
+      jetlag: () => `<span class="c-green">[JET LAG PROTOCOL]</span>
+• Hydrate aggressively (500ml water every 2 hours in flight) and skip alcohol/caffeine.
+• Seek bright outdoor sunlight within 30 minutes of waking at your destination.
+• Fasting until local breakfast time helps reset your liver's peripheral clock.`,
+      scams: () => `<span class="c-danger">[COMMON SCAMS TO AVOID]</span>
+• Unmetered taxis at airports: Always use official taxi dispatch desks or rideshare apps.
+• "Free" bracelets or rosemary sprigs: Politely keep walking with hands in pockets.
+• Fake "closed attraction" drivers: Verify opening hours yourself on Google Maps.`,
+      safety: () => `<span class="c-accent">[URBAN & SOLO SAFETY]</span>
+• Use a crossbody sling bag worn in front in crowded metros and markets.
+• Share live location with a trusted contact during overnight transit.
+• Save the local emergency number (112 in EU, 911 in US, 110/119 in Japan).`,
+      packing: () => `<span class="c-amber">[5-4-3-2-1 CAPSULE FORMULA]</span>
+• 5 pairs of socks & underwear (merino wool dries overnight in a sink)
+• 4 breathable tops, 3 bottoms, 2 pairs of broken-in shoes, 1 packable rain shell.`,
+      clear: () => { cOut.innerHTML = ''; return ''; }
     };
 
-    termInput.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowUp') {
-        if (cmdHistory.length && historyIdx < cmdHistory.length - 1) {
-          historyIdx++;
-          termInput.value = cmdHistory[cmdHistory.length - 1 - historyIdx];
-        }
-        e.preventDefault();
-      } else if (e.key === 'ArrowDown') {
-        if (historyIdx > 0) {
-          historyIdx--;
-          termInput.value = cmdHistory[cmdHistory.length - 1 - historyIdx];
-        } else {
-          historyIdx = -1;
-          termInput.value = '';
-        }
-        e.preventDefault();
-      } else if (e.key === 'Enter') {
-        const raw = termInput.value.trim();
-        termInput.value = '';
-        historyIdx = -1;
+    cIn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const raw = cIn.value.trim();
+        cIn.value = '';
         if (!raw) return;
+        printConcierge(`<span class="c-green">traveler@atlas:~$</span> ${raw.replace(/</g, '&lt;')}`);
+        playTone(480, 'sine', 0.04);
 
-        cmdHistory.push(raw);
-        printTerm(`<span class="c-green">visitor@gh-os:~$</span> ${raw.replace(/</g, '&lt;')}`);
-        playTone(480, 'square', 0.04);
-
-        const [cmd, ...args] = raw.split(/\s+/);
-        const lower = cmd.toLowerCase();
-
-        if (lower === 'github') {
-          const target = args[0] || 'octocat';
-          openWindow('win-github');
-          fetchGitHubUser(target);
-          printTerm(`<span class="c-accent">Fetching GitHub repositories for @${target}...</span>`);
-        } else if (commands[lower]) {
-          const out = commands[lower](args);
-          if (out) printTerm(out);
+        const key = raw.toLowerCase();
+        if (conciergeTopics[key]) {
+          const out = conciergeTopics[key]();
+          if (out) printConcierge(out);
         } else {
-          printTerm(`<span class="c-danger">zsh: command not found: ${lower}. Type 'help'.</span>`);
+          printConcierge(`<span class="c-dim">Topic not recognized. Try: <span class="c-accent">flights</span>, <span class="c-accent">jetlag</span>, <span class="c-accent">scams</span>, <span class="c-accent">safety</span>, or <span class="c-accent">packing</span>.</span>`);
         }
       }
     });
 
     /* =========================================
-       5. PARTICLE ENGINE & BUG BLASTER GAME
+       6. PACKING CHECKLIST & CURRENCY CONVERTER
     ========================================= */
-    const canvas = document.getElementById('fx-canvas');
-    const ctx = canvas.getContext('2d');
-    let arcadeMode = 'particles';
-    let score = 0;
-    let mouse = { x: -999, y: -999 };
-    let particles = [];
-    let bugs = [];
+    const packItems = [
+      'Passport (6+ months validity)',
+      'Universal GaN USB-C travel adapter',
+      '10,000mAh power bank (carry-on only)',
+      'Offline maps & eSIM activated',
+      'Microfiber towel & packable daypack',
+      'Mini first-aid + electrolytes kit'
+    ];
 
-    function resizeCanvas() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = rect.width || 500;
-      canvas.height = rect.height || 250;
+    const packListEl = document.getElementById('pack-list');
+    function updatePackProgress() {
+      const checked = packListEl.querySelectorAll('.pack-item.checked').length;
+      document.getElementById('pack-progress').textContent = `${checked}/${packItems.length}`;
     }
 
-    function initParticles() {
-      particles = Array.from({ length: 55 }, () => ({
-        x: Math.random() * 520,
-        y: Math.random() * 260,
-        vx: (Math.random() - 0.5) * 1.4,
-        vy: (Math.random() - 0.5) * 1.4,
-        r: Math.random() * 2 + 1.2
-      }));
-    }
-
-    function spawnBug() {
-      const labels = ['SyntaxError', 'NullPtr', 'SegFault', 'NaN', '404', 'RaceCond'];
-      bugs.push({
-        x: Math.random() * (canvas.width - 60) + 30,
-        y: -20,
-        vy: 0.9 + Math.random() * 1.2,
-        r: 18,
-        label: labels[Math.floor(Math.random() * labels.length)]
+    packItems.forEach((item) => {
+      const row = document.createElement('label');
+      row.className = 'pack-item';
+      row.innerHTML = `<input type="checkbox" /> <span>${item}</span>`;
+      row.querySelector('input').addEventListener('change', (e) => {
+        row.classList.toggle('checked', e.target.checked);
+        updatePackProgress();
+        playTone(e.target.checked ? 720 : 420, 'sine', 0.05);
       });
-    }
-
-    function setArcadeMode(mode) {
-      arcadeMode = mode;
-      document.getElementById('mode-particles').classList.toggle('active', mode === 'particles');
-      document.getElementById('mode-game').classList.toggle('active', mode === 'game');
-      const hud = document.getElementById('game-score-box');
-      if (mode === 'game') {
-        score = 0;
-        bugs = [];
-        hud.textContent = `BUGS SQUASHED: 0`;
-      } else {
-        hud.textContent = `MOVE MOUSE TO ATTRACT`;
-      }
-      playTone(600, 'triangle', 0.06);
-    }
-
-    document.getElementById('mode-particles').addEventListener('click', () => setArcadeMode('particles'));
-    document.getElementById('mode-game').addEventListener('click', () => setArcadeMode('game'));
-
-    canvas.addEventListener('mousemove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
+      packListEl.appendChild(row);
     });
+    updatePackProgress();
 
-    canvas.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
-
-    canvas.addEventListener('mousedown', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const cx = e.clientX - rect.left;
-      const cy = e.clientY - rect.top;
-
-      if (arcadeMode === 'particles') {
-        for (let i = 0; i < 6; i++) {
-          particles.push({
-            x: cx, y: cy,
-            vx: (Math.random() - 0.5) * 4,
-            vy: (Math.random() - 0.5) * 4,
-            r: 2
-          });
-        }
-        if (particles.length > 95) particles.splice(0, 6);
-        playTone(720, 'sine', 0.04);
-      } else {
-        for (let i = bugs.length - 1; i >= 0; i--) {
-          const b = bugs[i];
-          if (Math.hypot(cx - b.x, cy - b.y) <= b.r + 10) {
-            bugs.splice(i, 1);
-            score += 10;
-            document.getElementById('game-score-box').textContent = `BUGS SQUASHED: ${score}`;
-            playTone(880, 'square', 0.07, 0.07);
-            break;
-          }
-        }
-      }
-    });
-
-    function animateCanvas() {
-      ctx.fillStyle = 'rgba(4, 6, 13, 0.35)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      const accent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#00f0ff';
-      const danger = getComputedStyle(document.body).getPropertyValue('--danger').trim() || '#ff2a6d';
-
-      if (arcadeMode === 'particles') {
-        particles.forEach((p, idx) => {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-          const dx = mouse.x - p.x;
-          const dy = mouse.y - p.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 110 && dist > 1) {
-            p.x += dx * 0.025;
-            p.y += dy * 0.025;
-          }
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = accent;
-          ctx.fill();
-
-          for (let j = idx + 1; j < particles.length; j++) {
-            const p2 = particles[j];
-            const d = Math.hypot(p.x - p2.x, p.y - p2.y);
-            if (d < 85) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = accent;
-              ctx.globalAlpha = 1 - d / 85;
-              ctx.stroke();
-              ctx.globalAlpha = 1;
-            }
-          }
-        });
-      } else {
-        if (Math.random() < 0.035 && bugs.length < 8) spawnBug();
-        ctx.font = '11px monospace';
-        ctx.textAlign = 'center';
-
-        for (let i = bugs.length - 1; i >= 0; i--) {
-          const b = bugs[i];
-          b.y += b.vy;
-
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(255, 42, 109, 0.2)';
-          ctx.fill();
-          ctx.strokeStyle = danger;
-          ctx.stroke();
-
-          ctx.fillStyle = '#fff';
-          ctx.fillText('👾', b.x, b.y + 4);
-          ctx.fillStyle = danger;
-          ctx.fillText(b.label, b.x, b.y + b.r + 12);
-
-          if (b.y > canvas.height + 20) {
-            bugs.splice(i, 1);
-          }
-        }
-      }
-
-      requestAnimationFrame(animateCanvas);
+    function updateCurrency() {
+      const amt = parseFloat(document.getElementById('curr-amount').value) || 0;
+      const sel = document.getElementById('curr-pair');
+      const rate = parseFloat(sel.value);
+      const code = sel.options[sel.selectedIndex].text.split('→ ')[1].split(' ')[0];
+      document.getElementById('curr-result').textContent = `= ${(amt * rate).toFixed(2)} ${code}`;
     }
 
-    /* =========================================
-       6. 52-WEEK CONTRIBUTION HEATMAP
-    ========================================= */
-    function buildHeatmap() {
-      const grid = document.getElementById('heatmap-grid');
-      const info = document.getElementById('hm-commit-info');
-      const totalDays = 52 * 7;
+    document.getElementById('curr-amount').addEventListener('input', updateCurrency);
+    document.getElementById('curr-pair').addEventListener('change', updateCurrency);
 
-      for (let i = 0; i < totalDays; i++) {
-        const cell = document.createElement('div');
-        const level = Math.random() < 0.28 ? 0 : Math.ceil(Math.random() * 4);
-        cell.className = 'hm-cell' + (level ? ` hm-l${level}` : '');
-        const commits = level === 0 ? 0 : level * Math.ceil(Math.random() * 3);
-        const sha = Math.random().toString(16).substring(2, 9);
-
-        cell.addEventListener('mouseenter', () => {
-          info.textContent = `Day #${i + 1}: ${commits} commits (HEAD -> ${sha})`;
-        });
-        cell.addEventListener('click', () => {
-          playTone(400 + level * 110, 'sine', 0.05);
-        });
-        grid.appendChild(cell);
-      }
-    }
-
-    /* Boot Sequence */
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    initParticles();
-    animateCanvas();
-    buildHeatmap();
-    fetchGitHubUser('octocat');
+    /* Init */
+    renderDestinations();
   </script>
 </body>
 </html>
